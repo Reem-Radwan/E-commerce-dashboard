@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Analytics Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon" class="menu-toggle" onclick="toggleSidebar()">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" >
+                        <rect width="32" height="32" rx="8" fill="url(#gradient1)" />
+                        <path d="M8 10h16M8 16h16M8 22h10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="22" cy="22" r="4" fill="white"/>
+                        <defs>
+                            <linearGradient id="gradient1" x1="0" y1="0" x2="32" y2="32">
+                                <stop stop-color="#6366F1"/>
+                                <stop offset="1" stop-color="#EC4899"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <!-- <button class="menu-toggle" onclick="toggleSidebar()">☰</button> -->
+
+                </div>
+                <span class="logo-text">ShopMetrics</span>
+            </div>
+        </div>
+        <div class="header-center">
+            <!-- <div class="search-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="M21 21l-4.35-4.35"/>
+                </svg>
+                <input type="text" placeholder="Search products, orders, customers...">
+            </div> -->
+        </div>
+        <div class="header-right">
+            <!-- <button class="icon-btn notification">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+                <span class="notification-badge">5</span>
+            </button> -->
+            <div class="user-profile">
+                <div class="avatar">RR</div>
+                <div class="user-info">
+                    <span class="user-name">Reem Radwan</span>
+                    <span class="user-role">Admin</span>
+                </div>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 9l6 6 6-6"/>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="sidebar">
+        <div class="nav-section">
+            <span class="nav-label">MAIN MENU</span>
+            <button class="nav-item active" data-tab="dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                Dashboard
+            </button>
+            <button class="nav-item" data-tab="products">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                    <polyline points="3.27,6.96 12,12.01 20.73,6.96"/>
+                    <line x1="12" y1="22.08" x2="12" y2="12"/>
+                </svg>
+                Products
+            </button>
+            <button class="nav-item" data-tab="orders">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+                Orders
+            </button>
+            <button class="nav-item" data-tab="customers">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                Customers
+            </button>
+            <button class="nav-item" data-tab="analytics">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10"/>
+                    <line x1="12" y1="20" x2="12" y2="4"/>
+                    <line x1="6" y1="20" x2="6" y2="14"/>
+                </svg>
+                Analytics
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Tab -->
+        <section id="dashboard-tab" class="tab-content active">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Dashboard Overview</h1>
+                    <p>Welcome back! Here's what's happening with your store.</p>
+                </div>
+                <div class="page-actions">
+                    <select class="period-select">
+                        <option>Last 30 Days</option>
+                        <option>Last 7 Days</option>
+                        <option>Last 90 Days</option>
+                        <option>This Year</option>
+                    </select>
+                    <button class="btn-primary" onclick="exportReport()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7,10 12,15 17,10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        Export Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-bar">
+                <div class="filter-item">
+                    <label>Category</label>
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>Region</label>
+                    <select id="regionFilter">
+                        <option value="">All Regions</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>Status</label>
+                    <select id="statusFilter">
+                        <option value="">All Status</option>
+                    </select>
+                </div>
+                <button class="filter-apply" onclick="applyFilters()">Apply Filters</button>
+                <button class="filter-clear" onclick="clearFilters()">Clear</button>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card revenue">
+                    <div class="kpi-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23"/>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                    </div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Total Revenue</span>
+                        <span class="kpi-value" id="totalRevenue">$12,847,563</span>
+                        <span class="kpi-change positive">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M7 14l5-5 5 5H7z"/>
+                            </svg>
+                            +23.5% vs last month
+                        </span>
+                    </div>
+                </div>
+                <div class="kpi-card orders">
+                    <div class="kpi-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <path d="M16 10a4 4 0 0 1-8 0"/>
+                        </svg>
+                    </div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Total Orders</span>
+                        <span class="kpi-value" id="totalOrders">45,892</span>
+                        <span class="kpi-change positive">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M7 14l5-5 5 5H7z"/>
+                            </svg>
+                            +18.2% vs last month
+                        </span>
+                    </div>
+                </div>
+                <div class="kpi-card customers">
+                    <div class="kpi-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Total Customers</span>
+                        <span class="kpi-value" id="totalCustomers">28,456</span>
+                        <span class="kpi-change positive">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M7 14l5-5 5 5H7z"/>
+                            </svg>
+                            +12.8% vs last month
+                        </span>
+                    </div>
+                </div>
+                <div class="kpi-card aov">
+                    <div class="kpi-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12,6 12,12 16,14"/>
+                        </svg>
+                    </div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Avg Order Value</span>
+                        <span class="kpi-value" id="avgOrderValue">$280.05</span>
+                        <span class="kpi-change positive">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M7 14l5-5 5 5H7z"/>
+                            </svg>
+                            +4.5% vs last month
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row 1 -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Revenue by Category</h3>
+                        <div class="chart-actions">
+                            <button class="chart-action-btn">⋮</button>
+                        </div>
+                    </div>
+                    <div class="chart-body donut-chart">
+                        <canvas id="revenueByCategoryChart"></canvas>
+                    </div>
+                    <div class="chart-legend" id="categoryLegend"></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Top Products</h3>
+                        <div class="chart-actions">
+                            <button class="chart-action-btn">⋮</button>
+                        </div>
+                    </div>
+                    <div class="chart-body donut-chart">
+                        <canvas id="topProductsChart"></canvas>
+                    </div>
+                    <div class="chart-legend" id="productLegend"></div>
+                </div>
+            </div>
+
+            <!-- Revenue Trend Chart -->
+            <div class="chart-card wide">
+                <div class="chart-header">
+                    <h3>Monthly Revenue Trend</h3>
+                    <div class="chart-toggle">
+                        <button class="toggle-btn active">Revenue</button>
+                        <button class="toggle-btn">Orders</button>
+                    </div>
+                </div>
+                <div class="chart-body line-chart">
+                    <canvas id="revenueTrendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Charts Row 2 -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Orders by Status</h3>
+                        <div class="chart-actions">
+                            <button class="chart-action-btn">⋮</button>
+                        </div>
+                    </div>
+                    <div class="chart-body bar-chart">
+                        <canvas id="ordersByStatusChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Payment Methods</h3>
+                        <div class="chart-actions">
+                            <button class="chart-action-btn">⋮</button>
+                        </div>
+                    </div>
+                    <div class="chart-body donut-chart">
+                        <canvas id="paymentMethodsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shipping Performance -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Shipping Performance</h3>
+                </div>
+                <div class="chart-body donut-chart">
+                    <canvas id="shippingPerformanceChart"></canvas>
+                </div>
+                <div class="shipping-legend">
+                    <span class="legend-item"><span class="dot green"></span> On-Time (38,450)</span>
+                    <span class="legend-item"><span class="dot yellow"></span> Delayed (4,560)</span>
+                    <span class="legend-item"><span class="dot red"></span> Returned (2,882)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Tab -->
+        <section id="products-tab" class="tab-content">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Products Overview</h1>
+                    <p>Manage and analyze your product catalog</p>
+                </div>
+            </div>
+
+            <!-- Product Stats Cards -->
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-value">7,415</span>
+                        <span class="stat-label">Total Products</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22,4 12,14.01 9,11.01"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-value">7,068</span>
+                        <span class="stat-label">Active Listings</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="12"/>
+                            <line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-value">347</span>
+                        <span class="stat-label">Out of Stock</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon yellow">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-value">4.45</span>
+                        <span class="stat-label">Avg Rating</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Metrics Charts -->
+            <div class="chart-card wide">
+                <div class="chart-header">
+                    <h3>Price Range by Category ($)</h3>
+                </div>
+                <div class="chart-body candlestick-chart">
+                    <canvas id="priceRangeChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card wide">
+                <div class="chart-header">
+                    <h3>Profit Margin Range by Category (%)</h3>
+                </div>
+                <div class="chart-body candlestick-chart">
+                    <canvas id="marginRangeChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card wide">
+                <div class="chart-header">
+                    <h3>Inventory Levels by Category</h3>
+                </div>
+                <div class="chart-body candlestick-chart">
+                    <canvas id="inventoryRangeChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Category Analysis Pivot Table -->
+            <div class="table-section">
+                <h2>Category Performance Analysis</h2>
+                <div class="table-container">
+                    <table class="data-table" id="categoryTable">
+                        <thead>
+                            <tr>
+                                <th>CATEGORY</th>
+                                <th>TOTAL PRODUCTS</th>
+                                <th>ACTIVE LISTINGS</th>
+                                <th>OUT OF STOCK</th>
+                                <th>AVG RATING</th>
+                                <th>TOTAL REVIEWS</th>
+                                <th>RETURN RATE</th>
+                                <th class="highlight">CONVERSION RATE</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categoryTableBody"></tbody>
+                        <tfoot id="categoryTableFooter"></tfoot>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Orders Tab -->
+        <section id="orders-tab" class="tab-content">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Orders Management</h1>
+                    <p>Track and manage all customer orders</p>
+                </div>
+                <button class="btn-primary" onclick="exportOrders()">Export Orders</button>
+            </div>
+
+            <!-- Order Stats -->
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22,4 12,14.01 9,11.01"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-value">32,450</span>
+                        <span class="stat-label">Delivered</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12,6 12,12 16,14"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-value">5,620</span>
+                        <span class="stat-label">Processing</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon yellow">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="3" width="15" height="13"/>
+                            <polygon points="16,8 20,8 23,11 23,16 16,16 16,8"/>
+                            <circle cx="5.5" cy="18.5" r="2.5"/>
+                            <circle cx="18.5" cy="18.5" r="2.5"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-value">4,890</span>
+                        <span class="stat-label">Shipped</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="15" y1="9" x2="9" y2="15"/>
+                            <line x1="9" y1="9" x2="15" y2="15"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-value">782</span>
+                        <span class="stat-label">Cancelled</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Chart -->
+            <div class="chart-card wide">
+                <div class="chart-header">
+                    <h3>Order Volume by Status</h3>
+                </div>
+                <div class="chart-body bar-chart">
+                    <canvas id="orderVolumeChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Recent Orders Table -->
+            <div class="table-section">
+                <h2>Recent Orders</h2>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ORDER ID</th>
+                                <th>CUSTOMER</th>
+                                <th>PRODUCT</th>
+                                <th>AMOUNT</th>
+                                <th>DATE</th>
+                                <th class="highlight">STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentOrdersBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customers Tab -->
+        <section id="customers-tab" class="tab-content">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Customer Insights</h1>
+                    <p>Understand your customer base and behavior</p>
+                </div>
+                <button class="btn-primary" onclick="exportCustomerData()">Export Data</button>
+            </div>
+
+            <!-- Customer Stats -->
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="8.5" cy="7" r="4"/>
+                            <line x1="20" y1="8" x2="20" y2="14"/>
+                            <line x1="23" y1="11" x2="17" y2="11"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-value">8,450</span>
+                        <span class="stat-label">New Customers</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-value">15,200</span>
+                        <span class="stat-label">Returning</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon yellow">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-value">3,200</span>
+                        <span class="stat-label">VIP Customers</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                            <line x1="1" y1="10" x2="23" y2="10"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-value">$452</span>
+                        <span class="stat-label">Avg Lifetime Value</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Acquisition Chart -->
+            <div class="chart-card wide">
+                <div class="chart-header">
+                    <h3>Customer Acquisition Trend</h3>
+                </div>
+                <div class="chart-body line-chart">
+                    <canvas id="customerAcquisitionChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Customer Segments</h3>
+                    </div>
+                    <div class="chart-body donut-chart">
+                        <canvas id="customerSegmentsChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Revenue by Region</h3>
+                    </div>
+                    <div class="chart-body bar-chart">
+                        <canvas id="revenueByRegionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Regional Performance Pivot Table -->
+            <div class="table-section">
+                <h2>Regional Performance Summary</h2>
+                <div class="table-container">
+                    <table class="data-table" id="regionalTable">
+                        <thead>
+                            <tr>
+                                <th>REGION</th>
+                                <th>CUSTOMERS</th>
+                                <th>ORDERS</th>
+                                <th>REVENUE</th>
+                                <th>AVG ORDER VALUE</th>
+                                <th class="highlight">GROWTH RATE</th>
+                            </tr>
+                        </thead>
+                        <tbody id="regionalTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Tab -->
+        <section id="analytics-tab" class="tab-content">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Advanced Analytics</h1>
+                    <p>Deep dive into your store's performance metrics</p>
+                </div>
+            </div>
+
+            <!-- Conversion Funnel -->
+            <div class="chart-card wide">
+                <div class="chart-header">
+                    <h3>Conversion Funnel</h3>
+                </div>
+                <div class="chart-body funnel-chart">
+                    <canvas id="conversionFunnelChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Analytics Charts -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Revenue vs Orders Trend</h3>
+                    </div>
+                    <div class="chart-body line-chart">
+                        <canvas id="revenueOrdersTrendChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Top Categories by Revenue</h3>
+                    </div>
+                    <div class="chart-body bar-chart">
+                        <canvas id="topCategoriesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

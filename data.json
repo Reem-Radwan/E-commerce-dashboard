@@ -1,0 +1,262 @@
+{
+  "filters": {
+    "categories": ["Electronics", "Clothing", "Home & Garden", "Sports", "Beauty", "Books"],
+    "regions": ["North America", "Europe", "Asia Pacific", "Middle East", "Latin America"],
+    "status": ["Delivered", "Processing", "Shipped", "Pending", "Cancelled"],
+    "paymentMethods": ["Credit Card", "PayPal", "Bank Transfer", "Cash on Delivery"],
+    "customerTypes": ["New", "Returning", "VIP", "Wholesale"]
+  },
+  "overview": {
+    "totalRevenue": {
+      "value": 12847563,
+      "change": 23.5,
+      "period": "vs last month"
+    },
+    "totalOrders": {
+      "value": 45892,
+      "change": 18.2,
+      "period": "vs last month"
+    },
+    "totalCustomers": {
+      "value": 28456,
+      "change": 12.8,
+      "period": "vs last month"
+    },
+    "avgOrderValue": {
+      "value": 280.05,
+      "change": 4.5,
+      "period": "vs last month"
+    }
+  },
+  "revenueByCategory": [
+    { "category": "Electronics", "revenue": 4250000, "orders": 12500, "color": "#6366F1" },
+    { "category": "Clothing", "revenue": 3180000, "orders": 18900, "color": "#EC4899" },
+    { "category": "Home & Garden", "revenue": 2450000, "orders": 8200, "color": "#10B981" },
+    { "category": "Sports", "revenue": 1560000, "orders": 5600, "color": "#F59E0B" },
+    { "category": "Beauty", "revenue": 980000, "orders": 7800, "color": "#8B5CF6" },
+    { "category": "Books", "revenue": 427563, "orders": 3200, "color": "#06B6D4" }
+  ],
+  "topProducts": [
+    { "product": "iPhone 15 Pro", "sales": 2450, "revenue": 2817500, "color": "#6366F1" },
+    { "product": "MacBook Air M3", "sales": 890, "revenue": 1068000, "color": "#EC4899" },
+    { "product": "Nike Air Max", "sales": 3200, "revenue": 512000, "color": "#10B981" },
+    { "product": "Samsung TV 65\"", "sales": 456, "revenue": 547200, "color": "#F59E0B" },
+    { "product": "Dyson V15", "sales": 678, "revenue": 474600, "color": "#8B5CF6" },
+    { "product": "PlayStation 5", "sales": 1200, "revenue": 599880, "color": "#06B6D4" },
+    { "product": "AirPods Pro", "sales": 2100, "revenue": 525000, "color": "#EF4444" },
+    { "product": "Lululemon Pants", "sales": 1850, "revenue": 240500, "color": "#14B8A6" }
+  ],
+  "ordersByStatus": [
+    { "status": "Delivered", "count": 32450, "color": "#10B981" },
+    { "status": "Processing", "count": 5620, "color": "#6366F1" },
+    { "status": "Shipped", "count": 4890, "color": "#F59E0B" },
+    { "status": "Pending", "count": 2150, "color": "#8B5CF6" },
+    { "status": "Cancelled", "count": 782, "color": "#EF4444" }
+  ],
+  "monthlyRevenue": [
+    { "month": "Jan 2025", "revenue": 890000, "orders": 3200 },
+    { "month": "Feb 2025", "revenue": 1050000, "orders": 3800 },
+    { "month": "Mar 2025", "revenue": 1280000, "orders": 4500 },
+    { "month": "Apr 2025", "revenue": 1150000, "orders": 4100 },
+    { "month": "May 2025", "revenue": 1420000, "orders": 5200 },
+    { "month": "Jun 2025", "revenue": 1680000, "orders": 6100 },
+    { "month": "Jul 2025", "revenue": 1520000, "orders": 5500 },
+    { "month": "Aug 2025", "revenue": 1890000, "orders": 6800 },
+    { "month": "Sep 2025", "revenue": 2100000, "orders": 7500 },
+    { "month": "Oct 2025", "revenue": 2350000, "orders": 8400 },
+    { "month": "Nov 2025", "revenue": 3200000, "orders": 11500 },
+    { "month": "Dec 2025", "revenue": 4250000, "orders": 15200 }
+  ],
+  "customerAcquisition": [
+    { "month": "Jan 2025", "newCustomers": 1250, "returningCustomers": 2100 },
+    { "month": "Feb 2025", "newCustomers": 1480, "returningCustomers": 2350 },
+    { "month": "Mar 2025", "newCustomers": 1720, "returningCustomers": 2680 },
+    { "month": "Apr 2025", "newCustomers": 1560, "returningCustomers": 2450 },
+    { "month": "May 2025", "newCustomers": 1890, "returningCustomers": 2890 },
+    { "month": "Jun 2025", "newCustomers": 2150, "returningCustomers": 3200 },
+    { "month": "Jul 2025", "newCustomers": 1980, "returningCustomers": 3050 },
+    { "month": "Aug 2025", "newCustomers": 2340, "returningCustomers": 3450 },
+    { "month": "Sep 2025", "newCustomers": 2580, "returningCustomers": 3780 },
+    { "month": "Oct 2025", "newCustomers": 2890, "returningCustomers": 4120 },
+    { "month": "Nov 2025", "newCustomers": 3560, "returningCustomers": 5200 },
+    { "month": "Dec 2025", "newCustomers": 4250, "returningCustomers": 6800 }
+  ],
+  "paymentMethods": [
+    { "method": "Credit Card", "transactions": 25600, "amount": 7250000, "color": "#6366F1" },
+    { "method": "PayPal", "transactions": 12400, "amount": 3480000, "color": "#F59E0B" },
+    { "method": "Bank Transfer", "transactions": 5200, "amount": 1560000, "color": "#10B981" },
+    { "method": "Cash on Delivery", "transactions": 2692, "amount": 557563, "color": "#EC4899" }
+  ],
+  "revenueByRegion": [
+    { "region": "North America", "revenue": 5120000, "orders": 18500 },
+    { "region": "Europe", "revenue": 3850000, "orders": 13800 },
+    { "region": "Asia Pacific", "revenue": 2480000, "orders": 8900 },
+    { "region": "Middle East", "revenue": 890000, "orders": 3200 },
+    { "region": "Latin America", "revenue": 507563, "orders": 1492 }
+  ],
+  "productMetrics": {
+    "priceRange": [
+      { "category": "Electronics", "min": 29, "avg": 450, "max": 2499 },
+      { "category": "Clothing", "min": 15, "avg": 85, "max": 450 },
+      { "category": "Home & Garden", "min": 25, "avg": 180, "max": 1200 },
+      { "category": "Sports", "min": 20, "avg": 120, "max": 800 },
+      { "category": "Beauty", "min": 12, "avg": 65, "max": 350 },
+      { "category": "Books", "min": 8, "avg": 25, "max": 150 }
+    ],
+    "marginRange": [
+      { "category": "Electronics", "min": 8, "avg": 18, "max": 35 },
+      { "category": "Clothing", "min": 25, "avg": 45, "max": 70 },
+      { "category": "Home & Garden", "min": 20, "avg": 38, "max": 55 },
+      { "category": "Sports", "min": 22, "avg": 40, "max": 60 },
+      { "category": "Beauty", "min": 35, "avg": 55, "max": 75 },
+      { "category": "Books", "min": 15, "avg": 30, "max": 50 }
+    ],
+    "inventoryRange": [
+      { "category": "Electronics", "min": 50, "avg": 250, "max": 800 },
+      { "category": "Clothing", "min": 200, "avg": 1500, "max": 5000 },
+      { "category": "Home & Garden", "min": 100, "avg": 450, "max": 1200 },
+      { "category": "Sports", "min": 150, "avg": 680, "max": 2000 },
+      { "category": "Beauty", "min": 300, "avg": 1200, "max": 3500 },
+      { "category": "Books", "min": 500, "avg": 2500, "max": 8000 }
+    ]
+  },
+  "categoryAnalysis": [
+    {
+      "category": "Electronics",
+      "totalProducts": 245,
+      "activeListings": 218,
+      "outOfStock": 27,
+      "avgRating": 4.5,
+      "totalReviews": 12500,
+      "returnRate": 3.2,
+      "conversionRate": 4.8
+    },
+    {
+      "category": "Clothing",
+      "totalProducts": 1850,
+      "activeListings": 1720,
+      "outOfStock": 130,
+      "avgRating": 4.2,
+      "totalReviews": 28900,
+      "returnRate": 8.5,
+      "conversionRate": 3.2
+    },
+    {
+      "category": "Home & Garden",
+      "totalProducts": 680,
+      "activeListings": 625,
+      "outOfStock": 55,
+      "avgRating": 4.4,
+      "totalReviews": 8200,
+      "returnRate": 4.1,
+      "conversionRate": 3.8
+    },
+    {
+      "category": "Sports",
+      "totalProducts": 520,
+      "activeListings": 485,
+      "outOfStock": 35,
+      "avgRating": 4.6,
+      "totalReviews": 6500,
+      "returnRate": 2.8,
+      "conversionRate": 4.2
+    },
+    {
+      "category": "Beauty",
+      "totalProducts": 920,
+      "activeListings": 870,
+      "outOfStock": 50,
+      "avgRating": 4.3,
+      "totalReviews": 15600,
+      "returnRate": 5.2,
+      "conversionRate": 3.5
+    },
+    {
+      "category": "Books",
+      "totalProducts": 3200,
+      "activeListings": 3150,
+      "outOfStock": 50,
+      "avgRating": 4.7,
+      "totalReviews": 9800,
+      "returnRate": 1.2,
+      "conversionRate": 5.1
+    }
+  ],
+  "categoryAnalysisTotals": {
+    "totalProducts": 7415,
+    "activeListings": 7068,
+    "outOfStock": 347,
+    "avgRating": 4.45,
+    "totalReviews": 81500,
+    "returnRate": 4.2,
+    "conversionRate": 4.1
+  },
+  "regionalPerformance": [
+    {
+      "region": "North America",
+      "customers": 12500,
+      "orders": 18500,
+      "revenue": 5120000,
+      "avgOrderValue": 276.76,
+      "growthRate": 28.5
+    },
+    {
+      "region": "Europe",
+      "customers": 8900,
+      "orders": 13800,
+      "revenue": 3850000,
+      "avgOrderValue": 278.99,
+      "growthRate": 22.3
+    },
+    {
+      "region": "Asia Pacific",
+      "customers": 5200,
+      "orders": 8900,
+      "revenue": 2480000,
+      "avgOrderValue": 278.65,
+      "growthRate": 35.8
+    },
+    {
+      "region": "Middle East",
+      "customers": 1450,
+      "orders": 3200,
+      "revenue": 890000,
+      "avgOrderValue": 278.13,
+      "growthRate": 18.2
+    },
+    {
+      "region": "Latin America",
+      "customers": 406,
+      "orders": 1492,
+      "revenue": 507563,
+      "avgOrderValue": 340.19,
+      "growthRate": 45.6
+    }
+  ],
+  "recentOrders": [
+    { "orderId": "ORD-78542", "customer": "John Smith", "product": "iPhone 15 Pro", "amount": 1149, "status": "Delivered", "date": "2025-12-26" },
+    { "orderId": "ORD-78543", "customer": "Emma Wilson", "product": "Nike Air Max", "amount": 160, "status": "Shipped", "date": "2025-12-26" },
+    { "orderId": "ORD-78544", "customer": "Michael Brown", "product": "MacBook Air M3", "amount": 1199, "status": "Processing", "date": "2025-12-25" },
+    { "orderId": "ORD-78545", "customer": "Sarah Davis", "product": "Dyson V15", "amount": 699, "status": "Pending", "date": "2025-12-25" },
+    { "orderId": "ORD-78546", "customer": "James Johnson", "product": "PlayStation 5", "amount": 499, "status": "Delivered", "date": "2025-12-24" },
+    { "orderId": "ORD-78547", "customer": "Lisa Anderson", "product": "AirPods Pro", "amount": 249, "status": "Shipped", "date": "2025-12-24" }
+  ],
+  "conversionFunnel": [
+    { "stage": "Site Visitors", "count": 450000 },
+    { "stage": "Product Views", "count": 180000 },
+    { "stage": "Add to Cart", "count": 72000 },
+    { "stage": "Checkout Started", "count": 54000 },
+    { "stage": "Purchase Complete", "count": 45892 }
+  ],
+  "customerSegments": [
+    { "segment": "New Customers", "count": 8450, "revenue": 2150000, "color": "#6366F1" },
+    { "segment": "Returning", "count": 15200, "revenue": 6850000, "color": "#10B981" },
+    { "segment": "VIP", "count": 3200, "revenue": 2950000, "color": "#F59E0B" },
+    { "segment": "Wholesale", "count": 1606, "revenue": 897563, "color": "#EC4899" }
+  ],
+  "shippingPerformance": {
+    "onTime": 38450,
+    "delayed": 4560,
+    "returned": 2882
+  }
+}
